@@ -124,6 +124,22 @@ def test_vertical(setup_mpl):
     return plt.gcf()
 
 
+def test_scalar_xvals(setup_mpl):
+    ax = plt.gca()
+    ax.set_xlim(0, 2)
+    ax.plot([0, 2], [0, 2], label="rising")
+    ax.plot([0, 2], [2, 0], label="falling")
+
+    labels = labelLines(ax.get_lines(), xvals=0.8, ha="right", align=False)
+
+    np.testing.assert_allclose(
+        [label.get_position() for label in labels], [(0.8, 0.8), (0.8, 1.2)]
+    )
+    for label in labels:
+        assert label.get_horizontalalignment() == "right"
+        assert label.get_rotation() == 0
+
+
 @pytest.mark.mpl_image_compare
 def test_labels_range(setup_mpl):
     x = np.linspace(0, 1)

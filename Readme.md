@@ -90,5 +90,23 @@ fig.show()
 ```
 ![Example](https://raw.githubusercontent.com/cphyc/matplotlib-label-lines/master/example.png)
 
+## Keeping labels inside the axes
+
+By default, labels are centered on their anchors and clipped at the axes
+boundary. Pass `xvals` to `labelLines` in x-axis data units. Choose positions
+within each line's range that leave room for the full text.
+
+- `xvals=0.8` (a numeric scalar) places every label at x = 0.8.
+- `xvals=[0.3, 0.8]` sets one position per line in a two-line plot.
+- `xvals=(0.3, 0.8)` spaces labels evenly between the endpoints, excluding both.
+
+On a linear x-axis from 0 to 1, moving an anchor from 1 to 0.8 leaves 20%
+of the plot width to its right. With limits of 0 and 10, the same `0.8`
+is only 8% of the way across.
+
+Near the right edge, use `align=False` to keep the text horizontal and
+`ha="right"` to anchor its right edge, as in the `axes[3]` example above.
+The text still needs enough room to the left.
+
 # Citing
 If you're using this package for research purposes, consider citing the [Zenodo entry (https://zenodo.org/record/7428071)](https://zenodo.org/record/7428071).
