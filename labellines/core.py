@@ -134,9 +134,16 @@ def labelLines(
     align : boolean, optional
        If True, the label will be aligned with the slope of the line
        at the location of the label. If False, they will be horizontal.
-    xvals : (xfirst, xlast) or array of float, optional
-       The location of the labels. If a tuple, the labels will be
-       evenly spaced between xfirst and xlast (in the axis units).
+    xvals : numeric scalar, array-like or (xfirst, xlast), optional
+       Label anchors in x-axis data units. Use one number for all lines
+       or a list with one value per line. Choose values within each line's
+       x range and leave room for the text. The current type annotation
+       omits the numeric scalar form.
+
+       A two-element tuple sets the sampling endpoints. Samples are
+       spaced geometrically on a log axis and evenly in data units
+       otherwise. The first and last samples are discarded. The remaining
+       positions may be reassigned to fit the lines' x ranges.
     drop_label : bool, optional
        If True, the label is consumed by the function so that subsequent
        calls to e.g. legend do not use it anymore.
